@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selisih Himpunan</title>
+
+  <!-- Font Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-icon">∈</span>
+      <span>Zahra Aulia</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#materi">Materi</a>
+      <a href="#hitung">Hitung</a>
+      <a href="#visualisasi">Visualisasi</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-text">
+      <p class="badge">Matematika Diskrit</p>
+      <h1>SELISIH HIMPUNAN</h1>
+      <p>
+        Pelajari konsep selisih himpunan secara interaktif melalui materi,
+        contoh soal, pembahasan otomatis, dan visualisasi diagram Venn.
+      </p>
+      <a href="#hitung" class="hero-button">Mulai Mencoba</a>
+    </div>
+
+    <div class="hero-card">
+      <div class="mini-title">Contoh Cepat</div>
+      <p>A = {1, 2, 3, 4, 5}</p>
+      <p>B = {3, 4, 5, 6}</p>
+      <div class="mini-result">A - B = {1, 2}</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- MATERI -->
+    <section class="section-grid" id="materi">
+      <div class="section-title">
+        <p class="badge">Materi</p>
+        <h2>Apa itu Selisih Himpunan?</h2>
+        <p>
+          Sebelum menghitung, pahami dulu konsep dasarnya agar kamu tidak hanya
+          tahu hasil, tetapi juga mengerti alasan di balik jawabannya.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Pengertian</h3>
+        <p>
+          Selisih himpunan adalah operasi untuk mencari anggota yang terdapat
+          pada himpunan pertama, tetapi tidak terdapat pada himpunan kedua.
+        </p>
+
+        <div class="formula-box">
+          A - B = { x | x ∈ A dan x ∉ B }
+        </div>
+
+        <p>
+          Artinya, <strong>A - B</strong> berisi semua anggota A yang bukan
+          anggota B.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Contoh</h3>
+        <p>Misalkan:</p>
+
+        <div class="example-box">
+          A = {1, 2, 3, 4, 5}<br>
+          B = {3, 4, 5, 6}
+        </div>
+
+        <p>
+          Maka anggota A yang tidak ada di B adalah 1 dan 2.
+        </p>
+
+        <div class="answer-box">
+          A - B = {1, 2}
+        </div>
+      </div>
+
+      <div class="card wide-card">
+        <h3>Sifat Penting</h3>
+        <p>
+          Selisih himpunan bersifat <strong>tidak komutatif</strong>. Artinya,
+          urutan himpunan sangat berpengaruh.
+        </p>
+
+        <div class="comparison">
+          <div>
+            <span>A - B</span>
+            <p>Anggota yang ada di A tetapi tidak ada di B.</p>
+          </div>
+
+          <div>
+            <span>B - A</span>
+            <p>Anggota yang ada di B tetapi tidak ada di A.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUT HITUNG -->
+    <section class="interactive-section" id="hitung">
+      <div class="section-title center">
+        <p class="badge">Interaktif</p>
+        <h2>Coba Hitung Selisih Himpunan</h2>
+        <p>
+          Masukkan anggota himpunan A dan B, pisahkan setiap anggota dengan tanda koma.
+        </p>
+      </div>
+
+      <div class="calculator-layout">
+        <div class="card input-card">
+          <h3>Masukkan Himpunan</h3>
+
+          <label for="himpunanA">Himpunan A</label>
+          <input type="text" id="himpunanA" placeholder="Contoh: 1, 2, 3, 4">
+
+          <label for="himpunanB">Himpunan B</label>
+          <input type="text" id="himpunanB" placeholder="Contoh: 3, 4, 5">
+
+          <div class="button-group">
+            <button onclick="hitungSelisih('A-B')">Hitung A - B</button>
+            <button onclick="hitungSelisih('B-A')">Hitung B - A</button>
+            <button class="reset" onclick="resetForm()">Reset</button>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <h3>Hasil Perhitungan</h3>
+          <div id="hasil" class="hasil">
+            Hasil akan muncul di sini.
+          </div>
+
+          <h3 class="sub-heading">Pembahasan</h3>
+          <div id="pembahasan" class="pembahasan">
+            Pembahasan akan muncul setelah kamu menekan tombol hitung.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUALISASI -->
+    <section class="visual-section" id="visualisasi">
+      <div class="section-title center">
+        <p class="badge">Visualisasi</p>
+        <h2>Diagram Venn</h2>
+        <p>
+          Area yang diberi warna lebih kuat menunjukkan hasil dari operasi selisih himpunan.
+        </p>
+      </div>
+
+      <div class="card venn-card">
+        <div class="venn-container">
+          <div class="circle circle-a" id="circleA">
+            <span>A</span>
+            <p id="areaA"></p>
+          </div>
+
+          <div class="circle circle-b" id="circleB">
+            <span>B</span>
+            <p id="areaB"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Matematika Diskrit - Selisih Himpunan</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
